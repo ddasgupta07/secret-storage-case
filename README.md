@@ -14,23 +14,26 @@ Your tech lead has asked you to take a look at the repository and address any se
 
 ## Running the Application
 
-Build and run with Docker:
+The admin password is **not** stored in this repository. It is supplied at runtime.
 
 ```sh
-docker build -t secret-case .
-docker run -p 8080:8080 secret-case
+cp .env.example .env    # then edit the file .env and set a password
+docker compose up --build
 ```
 
 Then visit [http://localhost:8080](http://localhost:8080). You'll be prompted for credentials.
 
 - **Username:** `admin`
-- **Password:** *(check the source code)*
+- **Password:** whatever was set in `.env`
 
 Or test with curl:
 
 ```sh
-curl -u admin:<password> http://localhost:8080
+curl -u admin:<the password from local .env> http://localhost:8080
 ```
+
+The application **will not start** if `APP_ADMIN_PASSWORD` is not set.
+It fails closed, rather than falling back to a default.
 
 ## What We're Looking For
 
